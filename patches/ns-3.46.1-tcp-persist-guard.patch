@@ -1,0 +1,39 @@
+--- a/src/internet/model/tcp-socket-base.cc
++++ b/src/internet/model/tcp-socket-base.cc
+@@ -1442,7 +1442,9 @@
+         UpdateWindowSize(tcpHeader);
+     }
+ 
+-    if (m_rWnd.Get() == 0 && m_persistEvent.IsExpired())
++    if (m_rWnd.Get() == 0 && m_persistEvent.IsExpired() &&
++        (m_state == SYN_SENT || m_state == SYN_RCVD || m_state == ESTABLISHED ||
++         m_state == CLOSE_WAIT))
+     { // Zero window: Enter persist state to send 1 byte to probe
+         NS_LOG_LOGIC(this << " Enter zerowindow persist state");
+         NS_LOG_LOGIC(
+@@ -4029,9 +4031,24 @@
+ TcpSocketBase::PersistTimeout()
+ {
+     NS_LOG_LOGIC("PersistTimeout expired at " << Simulator::Now().GetSeconds());
++    // A late zero-window ACK must not revive probing after connection teardown.
++    // Recheck here as well because the state/window may change after scheduling.
++    if ((m_state != ESTABLISHED && m_state != CLOSE_WAIT) || m_rWnd.Get() != 0 ||
++        (m_endPoint == nullptr && m_endPoint6 == nullptr))
++    {
++        return;
++    }
+     m_persistTimeout =
+         std::min(Seconds(60), Time(2 * m_persistTimeout)); // max persist timeout = 60s
+-    Ptr<Packet> p = m_txBuffer->CopyFromSequence(1, m_tcb->m_nextTxSequence)->GetPacketCopy();
++    auto* item = m_txBuffer->CopyFromSequence(1, m_tcb->m_nextTxSequence);
++    if (item == nullptr)
++    {
++        // The application can enqueue data later while the peer window is zero.
++        // Keep the timer alive, but do not dereference a nonexistent probe byte.
++        m_persistEvent = Simulator::Schedule(m_persistTimeout, &TcpSocketBase::PersistTimeout, this);
++        return;
++    }
++    Ptr<Packet> p = item->GetPacketCopy();
+     m_txBuffer->ResetLastSegmentSent();
+     TcpHeader tcpHeader;
+     tcpHeader.SetSequenceNumber(m_tcb->m_nextTxSequence);

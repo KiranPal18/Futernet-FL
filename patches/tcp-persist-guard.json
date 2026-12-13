@@ -1,0 +1,8 @@
+{
+  "id": "tcp-persist-guard-v1",
+  "verified_ns3_version": "3.46.1",
+  "source": "src/internet/model/tcp-socket-base.cc",
+  "patch": "ns-3.46.1-tcp-persist-guard.patch",
+  "original_sha256": "155c0b15ff3c86c7441878c9656f35f1b556850e4d4c805ee7e37753c10127cf",
+  "patched_sha256": "8dd176796d5b9d0e45793cdf36415c12e76e7c9e548128865f6f9e71cb774e68"
+}

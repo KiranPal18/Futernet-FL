@@ -1,0 +1,3 @@
+# The implementation, campaign runner, validator, and statistics use only the Python standard library.
+# Optional scientific plot export:
+matplotlib>=3.8

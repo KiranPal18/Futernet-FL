@@ -1,0 +1,6 @@
+{
+  "datasets": 235,
+  "passed": true,
+  "failures": [],
+  "note": "T03 and V1-V3 checked when paired named campaign cases are present; C++ suite remains separate."
+}

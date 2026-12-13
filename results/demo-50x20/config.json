@@ -1,0 +1,11 @@
+{
+  "schema": 1, "ns3_version": "3.46.1",
+  "seed": 1, "run": 1, "numClients": 50, "numRounds": 20,
+  "participationRatio": 1, "globalModelBytes": 10000, "clientUpdateBytes": 10000,
+  "trainingTime": 0.05, "trainingDelayMode": "Constant", "trainingSpread": 0.5,
+  "aggregationTime": 0.1, "roundTimeout": 30, "minimumSuccessFraction": 1,
+  "dropoutProbability": 0, "transport": "TCP", "interRoundGap": 0.1,
+  "chunkBytes": 1200, "udpIntervalUs": 100, "topology": "lan", "linkRate": "1Gbps", "linkDelayMs": 0.001,
+  "accessRate": "50Mbps", "slowRate": "1Mbps", "slowEvery": 0, "slowTrainingScale": 5, "heterogeneousBytes": false,
+  "flowMonitor": false, "pcap": false, "drainSeconds": 1
+}
